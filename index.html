@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b15">
+<meta name="description" content="The Ramayana — an original three-hour cinematic HTML animated story, adapted in 49 film chapters across the seven kandas of the Valmiki Ramayana.">
+<title>THE RAMAYANA · A Cinematic HTML Movie</title>
+<style>
+:root{color-scheme:dark;--ink:#070911;--panel:#101728;--line:#ffffff20;--gold:#efc68a;--light:#eceef5;--dim:#95a1b8;--accent:#f3b56a}
+*{box-sizing:border-box}html,body{margin:0;background:#070b15;color:var(--light);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+body{min-height:100dvh;background:radial-gradient(circle at 55% 5%,#353052 0%,#101728 31%,#050810 73%);padding:18px 22px 45px}
+.page{margin:auto;max-width:1560px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:5px 2px 16px}.brand .overline{font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:#dfb682;font-weight:800}.brand h1{font:normal clamp(21px,2.8vw,32px)/1 Georgia,serif;letter-spacing:.14em;margin:7px 0 0}.top-right{text-align:right;font-size:11px;line-height:1.7;letter-spacing:1.15px;color:#b3bacd}.top-right strong{color:var(--gold)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,293px);gap:18px;align-items:start}
+.viewer{min-width:0}.screen{position:relative;overflow:hidden;border:1px solid #d7b57d65;border-radius:13px;background:#101629;aspect-ratio:16/9;isolation:isolate;box-shadow:0 35px 100px #000a,0 0 85px #f6ba5d13}
+canvas{display:block;width:100%;height:100%}.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 28%,#07091383 98%);z-index:1}
+.bar{position:absolute;left:0;right:0;height:5.35%;background:#070810;z-index:6;pointer-events:none}.bar.top{top:0}.bar.bottom{bottom:0}
+.frame-title{position:absolute;left:5%;top:8.2%;font-size:clamp(8px,.85vw,12px);letter-spacing:2.1px;color:#fff4da;text-shadow:0 2px 10px #000b;z-index:4;text-transform:uppercase}
+.dialogue{position:absolute;bottom:8.5%;left:50%;transform:translateX(-50%);max-width:970px;width:86%;padding:14px 20px 17px;text-align:center;z-index:5;background:linear-gradient(180deg,#0c101100,#070b12ba 28%,#070b12cb);border-radius:5px;transition:opacity .35s ease;pointer-events:none}
+.dialogue .speaker{display:block;text-transform:uppercase;letter-spacing:2.7px;color:var(--gold);font-size:clamp(9px,.85vw,12px);font-weight:800;margin-bottom:4px}
+.dialogue .spoken{font:normal clamp(12px,1.85vw,24px)/1.36 Georgia,serif;text-wrap:balance;color:white;text-shadow:0 3px 9px black}
+.chaptercard{position:absolute;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;padding:20px;background:radial-gradient(ellipse at center,#070b18cb 10%,#080910e8 100%);pointer-events:none;opacity:0;transition:opacity .65s}
+.chaptercard.show{opacity:1}.chaptercard .tiny{font-size:clamp(10px,1vw,14px);color:#efc68b;letter-spacing:5px;font-weight:800}.chaptercard .orn{font-size:clamp(30px,4vw,60px);color:#e4c28e;text-shadow:0 0 35px #e0bc7d65;margin:2px 0 12px}.chaptercard h2{font:normal clamp(28px,4.8vw,68px)/1.1 Georgia,serif;letter-spacing:.05em;margin:12px 0 8px;max-width:90%;text-shadow:0 8px 25px #000e}.chaptercard .kanda{font:normal clamp(12px,1.3vw,18px) Georgia,serif;letter-spacing:4px;color:#f5d4a7}.chaptercard .desc{margin-top:28px;letter-spacing:1.5px;text-transform:uppercase;color:#c6c9d1;font-size:clamp(8px,1vw,12px)}
+.tap{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:#06081165;cursor:pointer;transition:opacity .3s}.tap.hidden{opacity:0;pointer-events:none}.tap-circle{width:90px;height:90px;border-radius:50%;border:1.5px solid #ffdda6bb;display:grid;place-items:center;background:#070c20cc;box-shadow:0 0 70px #f2bc726b;backdrop-filter:blur(5px);transition:transform .25s}.tap:hover .tap-circle{transform:scale(1.08)}.tap-circle svg{fill:#ffdcaa;width:30px;height:30px;margin-left:5px}
+.controlbar{display:flex;flex-wrap:wrap;align-items:center;gap:9px 11px;padding:17px 1px 8px}.btn{border:1px solid #9b9ea350;background:#131a29;color:#f1e8d8;border-radius:7px;min-height:37px;padding:9px 13px;cursor:pointer;font-size:12px;font-weight:600}.btn:hover{background:#2a3040;border-color:#d4ab777a}.btn.primary{background:#edc58b;border-color:#ffdcaa;color:#25202a;font-weight:800;min-width:78px}.btn.small{font-size:11px}.btn[aria-pressed="true"]{border-color:#e6bc84;background:#3a302d;color:#f9d7a6}
+.timeline{min-width:220px;flex:1;display:flex;gap:8px;align-items:center}.timeline input{flex:1;width:10px;accent-color:#edbe80;cursor:pointer}.clock{font-size:11px;color:#bcc0cd;font-variant-numeric:tabular-nums;white-space:nowrap}
+.info{padding:12px 3px 8px;display:flex;flex-wrap:wrap;gap:9px 25px;font-size:11px;color:#a5afbf;justify-content:space-between;line-height:1.6}.info b{color:#f5d3a3}
+.sidebar{background:linear-gradient(155deg,#161a2b,#0b1421);border:1px solid #cba96e35;border-radius:11px;padding:15px;box-shadow:0 20px 55px #0005;max-height:min(81vh,860px);overflow:auto}.side-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.side-title h2{font-size:14px;margin:0;letter-spacing:1.4px}.side-meta{font-size:10px;color:#e2c099;white-space:nowrap}.side-desc{font-size:11px;color:#9da9bf;line-height:1.6;margin:10px 0 15px}
+.act{border-top:1px solid #ffffff18;padding-top:6px;margin-top:7px}.act summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center;color:#f2d19e;font-size:11px;letter-spacing:1px;padding:9px 1px;font-weight:800}.act summary::-webkit-details-marker{display:none}.act summary::after{content:'⌄';margin-left:auto;font-size:15px;color:#a4abbf}.act[open] summary::after{content:'⌃'}.act summary span{font-size:10px;font-weight:500;color:#a0aaba}
+.chapter-button{display:block;border:0;border-radius:5px;background:transparent;color:#aeb6c5;text-align:left;width:100%;padding:9px 10px;cursor:pointer;font-size:11px;line-height:1.45}.chapter-button:hover{background:#ffffff0c;color:#e7ebf5}.chapter-button.active{color:#ffe0ad;background:#9e704027;border-left:2px solid #f2c384;padding-left:8px}
+.note{font-size:11px;color:#a3afc1;line-height:1.65;max-width:950px}.note strong{color:#f0c58f}.credits{margin-top:20px;padding:16px;border-top:1px solid #ffffff20;color:#9ea7b8;font-size:11px;line-height:1.75}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.sidebar{max-height:390px}.top-right{display:none}.info{font-size:10px}}
+@media(max-width:600px){body{padding:8px 8px 35px}.top{padding:6px 5px 11px}.brand h1{font-size:22px}.screen{border-radius:5px}.bar{height:4.5%}.dialogue{bottom:6%;width:94%;padding:5px 8px 7px}.dialogue .spoken{font-size:13px}.dialogue .speaker{font-size:9px;letter-spacing:1.2px}.frame-title{left:5%;top:6.5%;font-size:8px;letter-spacing:.7px}.tap-circle{width:65px;height:65px}.tap-circle svg{width:21px;height:21px}.timeline{order:9;width:100%;flex-basis:100%;min-width:100%}.controlbar{gap:7px}.btn{font-size:11px;padding:8px 9px;min-height:33px}.chaptercard h2{font-size:28px}.chaptercard .desc{margin-top:12px}.chaptercard .orn{margin:3px}.sidebar{max-height:340px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top"><div class="brand"><div class="overline">An original animated retelling · Seven Kandas</div><h1>THE RAMAYANA</h1></div><div class="top-right"><strong>THE COMPLETE JOURNEY</strong><br>49 MOVIE CHAPTERS · 3 HOUR CINEMATIC TIMELINE<br>ILLUSTRATED &amp; ANIMATED IN HTML</div></header>
+<main class="layout">
+<div class="viewer">
+<section id="screen" class="screen" aria-label="Animated Ramayana movie"><canvas id="film" width="1280" height="720" aria-label="Cinematic illustrations from the Ramayana"></canvas><div class="bar top"></div><div class="bar bottom"></div><div id="frameTitle" class="frame-title"></div><div id="dialogue" class="dialogue"><span class="speaker" id="speaker"></span><span class="spoken" id="spoken"></span></div><div id="chaptercard" class="chaptercard show"><div class="tiny" id="titleLabel">AN ORIGINAL ANIMATED RETELLING</div><div class="orn">✧ ॐ ✧</div><h2 id="titleText">THE RAMAYANA</h2><div class="kanda" id="titleKanda">BALA KANDA</div><div class="desc" id="titleDesc">THE JOURNEY BEGINS</div></div><div id="tap" class="tap" tabindex="0" role="button" aria-label="Play animated film"><div class="tap-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8c0-1 1.1-1.6 1.9-1.1l13 8.2c.8.5.8 1.7 0 2.2l-13 8.2c-.8.5-1.9-.1-1.9-1.1z"/></svg></div></div></section>
+<div class="controlbar"><button id="play" class="btn primary">▶ Play</button><button id="prev" class="btn small" title="Previous chapter">⏮</button><button id="next" class="btn small" title="Next chapter">⏭</button><div class="timeline"><span class="clock" id="elapsed">00:00:00</span><input id="seek" aria-label="Movie timeline" type="range" min="0" max="10000" value="0"><span class="clock" id="duration">03:00:00</span></div><button id="voice" class="btn small" aria-pressed="true">◉ Narration On</button><button id="music" class="btn small" aria-pressed="false">♫ Music Off</button><button id="cc" class="btn small" aria-pressed="true">CC On</button><button id="pace" class="btn small" title="Choose full cinema pacing or condensed story pacing">3h Cinema</button><button id="full" class="btn small">⛶</button></div>
+<div class="info"><div><b id="nowPlaying">Chapter 01 — The Sage's Question</b><br><span id="actNow">Bala Kanda</span></div><div><b>Controls:</b> Space = play/pause · ← / → = skip 20s · F = fullscreen</div></div>
+<p class="note"><strong>Production note:</strong> This is an original moving-illustration film, not studio-rendered 3D character animation. The 3-hour cut deliberately uses long atmospheric animated shots and chapter pauses; choose the condensed cut for quicker storytelling. Voice uses your browser’s built-in text-to-speech and may vary by device. No external assets are required.</p>
+</div>
+<aside class="sidebar"><div class="side-title"><h2>MOVIE CHAPTERS</h2><div class="side-meta">7 KANDAS · 49 CHAPTERS</div></div><p class="side-desc">Every chapter opens with its name and closes by introducing the next one. Select any chapter to jump directly to it.</p><div id="chapters"></div></aside>
+</main>
+<footer class="credits">An independent visual adaptation inspired by the Valmiki Ramayana. Story structure follows all seven kandas and is informed by the uploaded Bibek Debroy translation of the Baroda Critical Edition; the earlier Griffith translation was also consulted. Dialogue is newly written for this film, not quoted from a translation. Individual Sanskrit sargas are condensed into 49 named movie chapters. The Uttara Kanda is included, including its difficult moral conflicts. Character art, backgrounds, transitions and synthesized ambience are original procedural illustrations.</footer>
+</div>
+<script>
+'use strict';
+const CHAPTERS = [
+ {
+  "id": 1,
+  "act": 1,
+  "kanda": "BALA KANDA",
+  "actName": "The Beginning",
+  "name": "The Sage’s Question",
+  "setting": "hermitage",
+  "cast": [
+   "valmiki",
+   "narada"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "In a quiet hermitage, the sage Valmiki asked Narada whether a person of complete virtue could be found on earth."
+   },
+   {
+    "who": "VALMIKI",
+    "text": "Who is courageous, truthful, wise, generous and firmly devoted to what is right?"
+   },
+   {
+    "who": "NARADA",
+    "text": "Hear the story of Rama, a prince of the Ikshvaku line, whose strength is matched by restraint."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Narada described a life in which royal duty, loyalty and personal suffering were inseparable."
+   },
+   {
+    "who": "VALMIKI",
+    "text": "Then let the world remember not only his triumphs, but the choices that made them difficult."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "What follows is a retelling of that journey, from the brightness of Ayodhya into the deepest forest and beyond."
+   }
+  ],
+  "duration": 197.689
+ },
+ {
+  "id": 2,
+  "act": 1,
+  "kanda": "BALA KANDA",
+  "actName": "The Beginning",
+  "name": "Ayodhya, City of Kings",
+  "setting": "city",
+  "cast": [
+   "dasharatha",
+   "kausalya"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Ayodhya stood on the Sarayu, a prosperous capital protected by high walls and governed by King Dasharatha."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Its markets were busy, its palaces shone, and the king was esteemed for defending the welfare of his people."
+   },
+   {
+    "who": "DASHARATHA",
+    "text": "A kingdom may be rich, but what becomes of it if its line has no heir?"
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Although the king had three queens, he longed for sons who could continue his dynasty."
+   },
+   {
+    "who": "KAUSALYA",
+    "text": "May our household be blessed, and may those children learn to care for others."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Preparations were made for the sacred rites through which Dasharatha hoped to receive that blessing."
+   }
+  ],
+  "duration": 206.966
+ },
+ {
+  "id": 3,
+  "act": 1,
+  "kanda": "BALA KANDA",
+  "actName": "The Beginning",
+  "name": "Four Princes",
+  "setting": "court",
+  "cast": [
+   "dasharatha",
+   "rama",
+   "lakshmana",
+   "bharata"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "In time, four sons were born: Rama to Kausalya, Bharata to Kaikeyi, and Lakshmana and Shatrughna to Sumitra."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Rama grew into a steady and thoughtful prince; Lakshmana became deeply attached to him."
+   },
+   {
+    "who": "DASHARATHA",
+    "text": "You are born into privilege, my sons, but its purpose is service."
+   },
+   {
+    "who": "RAMA",
+    "text": "Then teach us to be worthy of the trust placed in us."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The boys learned sacred knowledge, archery and the discipline expected of princes."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Their childhood was peaceful, but events far beyond the palace would soon call Rama into danger."
+   }
+  ],
+  "duration": 216.243
+ },
+ {
+  "id": 4,
+  "act": 1,
+  "kanda": "BALA KANDA",
+  "actName": "The Beginning",
+  "name": "Vishvamitra’s Request",
+  "setting": "court",
+  "cast": [
+   "vishvamitra",
+   "dasharatha",
+   "rama"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "The sage Vishvamitra came to court, asking that Rama protect a sacrifice disturbed by hostile beings."
+   },
+   {
+    "who": "DASHARATHA",
+    "text": "He is young. Let me send trained warriors instead."
+   },
+   {
+    "who": "VISHVAMITRA",
+    "text": "This task belongs to Rama. Do not let your fear undo the promise of a king."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Vasishtha advised Dasharatha to honour the sage’s request."
+   },
+   {
+    "who": "RAMA",
+    "text": "Father, I will accompany him. Duty does not always wait for age."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Rama and Lakshmana left Ayodhya to begin their first great journey."
+   }
+  ],
+  "duration": 225.52
+ },
+ {
+  "id": 5,
+  "act": 1,
+  "kanda": "BALA KANDA",
+  "actName": "The Beginning",
+  "name": "The Forest Trial",
+  "setting": "forest",
+  "cast": [
+   "rama",
+   "lakshmana",
+   "vishvamitra"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Vishvamitra guided the brothers through rivers, wild country and lands troubled by the fierce Tataka."
+   },
+   {
+    "who": "VISHVAMITRA",
+    "text": "A protector must sometimes make a painful choice to safeguard those who cannot defend themselves."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Rama confronted Tataka and later defended the sage’s rite from Maricha and Subahu."
+   },
+   {
+    "who": "LAKSHMANA",
+    "text": "Brother, the peaceful forest holds a thousand hidden dangers."
+   },
+   {
+    "who": "RAMA",
+    "text": "And a thousand lives worth protecting. We must be brave without becoming cruel."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The sage then entrusted Rama with knowledge of celestial weapons, and the journey continued."
+   }
+  ],
+  "duration": 234.797
+ },
+ {
+  "id": 6,
+  "act": 1,
+  "kanda": "BALA KANDA",
+  "actName": "The Beginning",
+  "name": "The Bow of Shiva",
+  "setting": "mithila",
+  "cast": [
+   "rama",
+   "sita",
+   "janaka"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "In Mithila, King Janaka guarded a mighty bow associated with Shiva, whose strength had defeated many suitors."
+   },
+   {
+    "who": "JANAKA",
+    "text": "My daughter Sita shall wed the one who can lift and string this bow."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Sita, found by Janaka while he ploughed a sacred field, had grown into a woman of courage and judgment."
+   },
+   {
+    "who": "SITA",
+    "text": "I will not be a prize; I will share my life with the person whom fate sets beside me."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Rama approached the great bow before an astonished assembly."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "As he strung it, the bow broke with a thunderous sound and the hall fell silent."
+   }
+  ],
+  "duration": 244.074
+ },
+ {
+  "id": 7,
+  "act": 1,
+  "kanda": "BALA KANDA",
+  "actName": "The Beginning",
+  "name": "The Wedding at Mithila",
+  "setting": "mithila",
+  "cast": [
+   "rama",
+   "sita",
+   "lakshmana",
+   "bharata"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Janaka rejoiced, and envoys went to Ayodhya to invite Dasharatha to the wedding."
+   },
+   {
+    "who": "JANAKA",
+    "text": "Let our houses be united in friendship and in honour."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Rama married Sita; their brothers were married to the other princesses of the family."
+   },
+   {
+    "who": "SITA",
+    "text": "Where our road leads, let us speak truthfully to each other."
+   },
+   {
+    "who": "RAMA",
+    "text": "Let our strength be a shelter for those who need it."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The princes returned toward Ayodhya. Their happiness seemed certain, yet an old promise waited at home."
+   }
+  ],
+  "duration": 202.327
+ },
+ {
+  "id": 8,
+  "act": 2,
+  "kanda": "AYODHYA KANDA",
+  "actName": "The Exile",
+  "name": "The Crown Awaits",
+  "setting": "city",
+  "cast": [
+   "rama",
+   "dasharatha",
+   "sita"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Years passed, and the people of Ayodhya admired Rama for his fairness, discipline and kindness."
+   },
+   {
+    "who": "DASHARATHA",
+    "text": "I will name Rama heir to the throne while I can still see the city rejoice."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The streets were decorated. Lamps and garlands appeared; the citizens prepared to celebrate."
+   },
+   {
+    "who": "SITA",
+    "text": "What does a crown change for you?"
+   },
+   {
+    "who": "RAMA",
+    "text": "It gives me more people to answer to. It does not make me greater than them."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "On the eve of the ceremony, the joy of the city was interrupted by a private conversation."
+   }
+  ],
+  "duration": 211.604
+ },
+ {
+  "id": 9,
+  "act": 2,
+  "kanda": "AYODHYA KANDA",
+  "actName": "The Exile",
+  "name": "The Two Boons",
+  "setting": "chamber",
+  "cast": [
+   "kaikeyi",
+   "dasharatha"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Manthara urged Queen Kaikeyi to fear that Bharata would lose his place under Rama’s reign."
+   },
+   {
+    "who": "KAIKEYI",
+    "text": "You once promised me two boons. Today I ask that you grant them."
+   },
+   {
+    "who": "DASHARATHA",
+    "text": "Ask for jewels, lands or honour. Everything I can give is yours."
+   },
+   {
+    "who": "KAIKEYI",
+    "text": "Let Bharata be crowned, and let Rama live in the forest for fourteen years."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The king was overcome. The vow he had freely given now demanded a terrible cost."
+   },
+   {
+    "who": "DASHARATHA",
+    "text": "How can a father speak those words to his own son?"
+   }
+  ],
+  "duration": 220.881
+ },
+ {
+  "id": 10,
+  "act": 2,
+  "kanda": "AYODHYA KANDA",
+  "actName": "The Exile",
+  "name": "Rama’s Decision",
+  "setting": "court",
+  "cast": [
+   "rama",
+   "dasharatha",
+   "kaikeyi"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "When Rama learned of Kaikeyi’s demands, he did not respond with anger or a claim to the throne."
+   },
+   {
+    "who": "RAMA",
+    "text": "If my departure keeps Father’s word, I will leave without resentment."
+   },
+   {
+    "who": "DASHARATHA",
+    "text": "My son, I cannot bear this loss."
+   },
+   {
+    "who": "RAMA",
+    "text": "Truth should not bend merely because the consequence frightens us."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Yet Rama’s composure did not erase the suffering his departure would cause."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "His decision would test the bonds between husband and wife, brother and brother, ruler and people."
+   }
+  ],
+  "duration": 230.159
+ },
+ {
+  "id": 11,
+  "act": 2,
+  "kanda": "AYODHYA KANDA",
+  "actName": "The Exile",
+  "name": "Sita and Lakshmana",
+  "setting": "balcony",
+  "cast": [
+   "rama",
+   "sita",
+   "lakshmana"
+  ],
+  "beats": [
+   {
+    "who": "RAMA",
+    "text": "Sita, the forest is full of hunger, heat and danger. Remain protected in Ayodhya."
+   },
+   {
+    "who": "SITA",
+    "text": "Do not decide my duty in my place. I choose to come with you."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "She spoke with firmness, rejecting comfort purchased through separation."
+   },
+   {
+    "who": "LAKSHMANA",
+    "text": "I will accompany you too. I will build your shelter and guard your path."
+   },
+   {
+    "who": "RAMA",
+    "text": "Then we travel together, not as prince and attendants, but as a family."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The three prepared for a life far removed from royal comfort."
+   }
+  ],
+  "duration": 239.436
+ },
+ {
+  "id": 12,
+  "act": 2,
+  "kanda": "AYODHYA KANDA",
+  "actName": "The Exile",
+  "name": "Farewell to Ayodhya",
+  "setting": "road",
+  "cast": [
+   "rama",
+   "sita",
+   "lakshmana"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "The city wept as Rama, Sita and Lakshmana left in plain garments."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Families followed their chariot, pleading that the prince reconsider his exile."
+   },
+   {
+    "who": "RAMA",
+    "text": "Return to your homes. Do not let grief turn this day into another wrong."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "At the banks of the Ganga, Guha welcomed the travellers with loyalty and friendship."
+   },
+   {
+    "who": "SITA",
+    "text": "The world ahead is unfamiliar. What matters is that we will meet it together."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "They crossed the river and walked onward toward the forests."
+   }
+  ],
+  "duration": 197.689
+ },
+ {
+  "id": 13,
+  "act": 2,
+  "kanda": "AYODHYA KANDA",
+  "actName": "The Exile",
+  "name": "The King’s Last Night",
+  "setting": "chamber",
+  "cast": [
+   "dasharatha",
+   "kausalya"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "In Ayodhya, Dasharatha suffered beneath the weight of his separation from Rama."
+   },
+   {
+    "who": "DASHARATHA",
+    "text": "I once wounded a family through a terrible mistake, and now grief has returned to my house."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "He remembered the death of a young ascetic whom he had mistaken for an animal while hunting."
+   },
+   {
+    "who": "KAUSALYA",
+    "text": "No tears can summon Rama back tonight."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The old king died before his son could return."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Ayodhya entered mourning, and Bharata was summoned from his grandfather’s home."
+   }
+  ],
+  "duration": 206.966
+ },
+ {
+  "id": 14,
+  "act": 2,
+  "kanda": "AYODHYA KANDA",
+  "actName": "The Exile",
+  "name": "Bharata and the Sandals",
+  "setting": "chitrakuta",
+  "cast": [
+   "bharata",
+   "rama",
+   "lakshmana"
+  ],
+  "beats": [
+   {
+    "who": "BHARATA",
+    "text": "I did not seek the throne. Come back, Brother, and rule as our father intended."
+   },
+   {
+    "who": "RAMA",
+    "text": "Our father’s promise must remain unbroken. I will return when fourteen years are complete."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Bharata begged, reasoned and wept, while the brothers struggled between different duties."
+   },
+   {
+    "who": "BHARATA",
+    "text": "Then give me your sandals as the sign that the kingdom belongs to you."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "He placed the sandals upon the throne and governed as Rama’s representative."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "With that promise between them, the brothers parted in love and grief."
+   }
+  ],
+  "duration": 216.243
+ },
+ {
+  "id": 15,
+  "act": 3,
+  "kanda": "ARANYA KANDA",
+  "actName": "The Forest",
+  "name": "Life in Dandaka",
+  "setting": "forest",
+  "cast": [
+   "rama",
+   "sita",
+   "lakshmana"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "The years of exile carried the three through hermitages, rivers and immense woodlands."
+   },
+   {
+    "who": "SITA",
+    "text": "The trees shelter many lives. We must tread as guests, not masters."
+   },
+   {
+    "who": "RAMA",
+    "text": "The sages have asked us to protect them against attacks."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Sita questioned the burden of carrying weapons while living as forest ascetics."
+   },
+   {
+    "who": "LAKSHMANA",
+    "text": "The path is not simple; each duty seems to call us a different way."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Rama continued his commitment to the ascetics, and the forest’s unease deepened."
+   }
+  ],
+  "duration": 225.52
+ },
+ {
+  "id": 16,
+  "act": 3,
+  "kanda": "ARANYA KANDA",
+  "actName": "The Forest",
+  "name": "The Sage Agastya",
+  "setting": "hermitage",
+  "cast": [
+   "rama",
+   "lakshmana",
+   "sita"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "The travellers met respected sages, including Agastya, who guided them farther south."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Agastya offered Rama powerful weapons and advised him to settle near Panchavati."
+   },
+   {
+    "who": "RAMA",
+    "text": "We ask only for a place to live honourably during the years remaining to us."
+   },
+   {
+    "who": "SITA",
+    "text": "Here the river, flowers and trees could become our home."
+   },
+   {
+    "who": "LAKSHMANA",
+    "text": "I will raise a shelter and keep watch at the clearing."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "For a time, the simplicity of Panchavati seemed to promise peace."
+   }
+  ],
+  "duration": 234.797
+ },
+ {
+  "id": 17,
+  "act": 3,
+  "kanda": "ARANYA KANDA",
+  "actName": "The Forest",
+  "name": "Shurpanakha",
+  "setting": "forest",
+  "cast": [
+   "shurpanakha",
+   "rama",
+   "sita",
+   "lakshmana"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Shurpanakha, Ravana’s sister, saw Rama in the forest and approached him with desire."
+   },
+   {
+    "who": "SHURPANAKHA",
+    "text": "Who are you, so unlike the others who dwell in this wilderness?"
+   },
+   {
+    "who": "RAMA",
+    "text": "I am Rama, and Sita is my wife."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The encounter turned hostile. Shurpanakha threatened Sita, and Lakshmana disfigured her."
+   },
+   {
+    "who": "LAKSHMANA",
+    "text": "Stand back! Do not harm her."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Humiliated and enraged, Shurpanakha sought revenge from her powerful relatives."
+   }
+  ],
+  "duration": 244.074
+ },
+ {
+  "id": 18,
+  "act": 3,
+  "kanda": "ARANYA KANDA",
+  "actName": "The Forest",
+  "name": "The Battle at Janasthana",
+  "setting": "battle",
+  "cast": [
+   "rama",
+   "lakshmana"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Khara, Dushana and their forces attacked Rama after hearing Shurpanakha’s account."
+   },
+   {
+    "who": "RAMA",
+    "text": "Take Sita to safety. I will face those who come armed against us."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "In a fierce battle, Rama defeated the leaders and a great host of rakshasas."
+   },
+   {
+    "who": "LAKSHMANA",
+    "text": "The forest is silent again, but this struggle will not end here."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "News of the defeat reached Ravana, sovereign of Lanka."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Ravana chose retaliation, despite the warnings of those who understood Rama’s strength."
+   }
+  ],
+  "duration": 202.327
+ },
+ {
+  "id": 19,
+  "act": 3,
+  "kanda": "ARANYA KANDA",
+  "actName": "The Forest",
+  "name": "The Golden Deer",
+  "setting": "forest",
+  "cast": [
+   "sita",
+   "rama",
+   "lakshmana"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Maricha, compelled by Ravana, appeared near the hermitage as a dazzling golden deer."
+   },
+   {
+    "who": "SITA",
+    "text": "Look at that extraordinary creature. Could we not bring it closer?"
+   },
+   {
+    "who": "RAMA",
+    "text": "I will seek it, but Lakshmana, remain here and guard Sita."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The deer led Rama far away. When struck, Maricha cried out in Rama’s voice."
+   },
+   {
+    "who": "SITA",
+    "text": "I hear his call. Go to him, Lakshmana!"
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Against his judgment, Lakshmana left the hermitage, and Sita stood alone."
+   }
+  ],
+  "duration": 211.604
+ },
+ {
+  "id": 20,
+  "act": 3,
+  "kanda": "ARANYA KANDA",
+  "actName": "The Forest",
+  "name": "Ravana Takes Sita",
+  "setting": "forest",
+  "cast": [
+   "ravana",
+   "sita",
+   "jatayu"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Ravana arrived disguised as a wandering ascetic and revealed his intention to carry Sita to Lanka."
+   },
+   {
+    "who": "SITA",
+    "text": "I will not choose you, whatever power you claim."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "He seized her and rose into the sky. Sita cried to the trees, rivers and creatures below."
+   },
+   {
+    "who": "JATAYU",
+    "text": "Release her! You shall not steal her while I can still fight."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The aged vulture Jatayu attacked Ravana bravely but was mortally wounded."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Sita was taken across the sea, and the world of the forest changed forever."
+   }
+  ],
+  "duration": 220.881
+ },
+ {
+  "id": 21,
+  "act": 3,
+  "kanda": "ARANYA KANDA",
+  "actName": "The Forest",
+  "name": "Grief and the Search",
+  "setting": "forest",
+  "cast": [
+   "rama",
+   "lakshmana",
+   "jatayu"
+  ],
+  "beats": [
+   {
+    "who": "RAMA",
+    "text": "Sita! Where have you gone? Answer me, if you can hear my voice!"
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Rama searched in anguish, questioning the trees and the paths they had walked together."
+   },
+   {
+    "who": "LAKSHMANA",
+    "text": "Brother, sorrow is immense, but we must turn it into action."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "They discovered Jatayu, who told them of Ravana before he died."
+   },
+   {
+    "who": "RAMA",
+    "text": "He gave his life defending her. Honour him as we would honour a father."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Guided onward through new encounters, the brothers approached the land of the vanaras."
+   }
+  ],
+  "duration": 230.159
+ },
+ {
+  "id": 22,
+  "act": 4,
+  "kanda": "KISHKINDHA KANDA",
+  "actName": "The Alliance",
+  "name": "Hanuman Meets Rama",
+  "setting": "pampa",
+  "cast": [
+   "hanuman",
+   "rama",
+   "lakshmana"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Near Lake Pampa, two strangers carrying bows caught the attention of Hanuman."
+   },
+   {
+    "who": "HANUMAN",
+    "text": "Who are you, dressed as ascetics yet bearing the weapons of warriors?"
+   },
+   {
+    "who": "RAMA",
+    "text": "I am Rama. My wife has been taken, and my brother and I search for her."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Hanuman recognized the purpose and dignity in Rama’s words."
+   },
+   {
+    "who": "HANUMAN",
+    "text": "I serve Sugriva, who also has suffered exile. Come; friendship may answer both our needs."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The first meeting began a bond that would change the fate of Lanka."
+   }
+  ],
+  "duration": 239.436
+ },
+ {
+  "id": 23,
+  "act": 4,
+  "kanda": "KISHKINDHA KANDA",
+  "actName": "The Alliance",
+  "name": "Sugriva’s Story",
+  "setting": "pampa",
+  "cast": [
+   "sugriva",
+   "rama",
+   "hanuman"
+  ],
+  "beats": [
+   {
+    "who": "SUGRIVA",
+    "text": "My brother Vali drove me from my kingdom and took my wife. I live in fear beneath this mountain."
+   },
+   {
+    "who": "RAMA",
+    "text": "Help me find Sita, and I will help you recover your place."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "They sealed their alliance by a sacred fire."
+   },
+   {
+    "who": "HANUMAN",
+    "text": "Strength alone cannot win this journey. We must trust one another."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Sugriva showed ornaments that Sita had dropped while being carried away."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The brothers recognized a sign of her passage, and hope returned."
+   }
+  ],
+  "duration": 197.689
+ },
+ {
+  "id": 24,
+  "act": 4,
+  "kanda": "KISHKINDHA KANDA",
+  "actName": "The Alliance",
+  "name": "The Challenge to Vali",
+  "setting": "kishkindha",
+  "cast": [
+   "vali",
+   "sugriva",
+   "rama"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Sugriva challenged Vali to combat, but their resemblance made it difficult for Rama to tell them apart."
+   },
+   {
+    "who": "SUGRIVA",
+    "text": "You promised your aid, yet I barely escaped alive."
+   },
+   {
+    "who": "RAMA",
+    "text": "Return wearing a visible garland. I will not mistake you again."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "When the brothers fought a second time, Rama shot Vali from concealment."
+   },
+   {
+    "who": "VALI",
+    "text": "Why strike from hiding in a quarrel between brothers?"
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Vali questioned the righteousness of the act; Rama defended it as a king’s duty to punish injustice."
+   }
+  ],
+  "duration": 206.966
+ },
+ {
+  "id": 25,
+  "act": 4,
+  "kanda": "KISHKINDHA KANDA",
+  "actName": "The Alliance",
+  "name": "Tara’s Lament",
+  "setting": "kishkindha",
+  "cast": [
+   "tara",
+   "vali",
+   "sugriva"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Tara came to the fallen Vali, her grief louder than the celebration of victory."
+   },
+   {
+    "who": "TARA",
+    "text": "What use is a restored kingdom beside this loss?"
+   },
+   {
+    "who": "VALI",
+    "text": "Care for Angada. Let anger not consume the years still before you."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Vali died, and his son Angada mourned him."
+   },
+   {
+    "who": "SUGRIVA",
+    "text": "I have gained my throne, but I have lost my brother."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Sugriva was crowned, while the cost of the alliance remained visible to all."
+   }
+  ],
+  "duration": 216.243
+ },
+ {
+  "id": 26,
+  "act": 4,
+  "kanda": "KISHKINDHA KANDA",
+  "actName": "The Alliance",
+  "name": "The Monsoon Delay",
+  "setting": "forest",
+  "cast": [
+   "rama",
+   "lakshmana",
+   "hanuman"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "The monsoon came. Rain soaked the hills as Rama waited for Sugriva to fulfil his promise."
+   },
+   {
+    "who": "RAMA",
+    "text": "Every cloud seems to travel farther than news of Sita."
+   },
+   {
+    "who": "LAKSHMANA",
+    "text": "Our friend must remember why we risked so much for him."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Hanuman urged Sugriva to honour the alliance despite the distractions of kingship."
+   },
+   {
+    "who": "HANUMAN",
+    "text": "The season is passing. A promise delayed becomes a promise broken."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "When the rains ended, vanara companies assembled for the search."
+   }
+  ],
+  "duration": 225.52
+ },
+ {
+  "id": 27,
+  "act": 4,
+  "kanda": "KISHKINDHA KANDA",
+  "actName": "The Alliance",
+  "name": "The Search Parties",
+  "setting": "forest",
+  "cast": [
+   "hanuman",
+   "angada",
+   "jambavan"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Search parties journeyed east, west, north and south, crossing mountains, caves and unknown forests."
+   },
+   {
+    "who": "ANGADA",
+    "text": "We cannot return with nothing when Rama’s hope rests upon us."
+   },
+   {
+    "who": "JAMBAVAN",
+    "text": "Patience. Even an exhausted search may reveal a path in its last hour."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The southern party heard of Sampati, the brother of Jatayu."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Sampati told them that Sita had been seen in Lanka across the sea."
+   },
+   {
+    "who": "HANUMAN",
+    "text": "Then the ocean is not an ending. It is the distance I must cross."
+   }
+  ],
+  "duration": 234.797
+ },
+ {
+  "id": 28,
+  "act": 4,
+  "kanda": "KISHKINDHA KANDA",
+  "actName": "The Alliance",
+  "name": "The Leap Begins",
+  "setting": "ocean",
+  "cast": [
+   "hanuman",
+   "angada",
+   "jambavan"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "At the shore, the vanaras argued over who could leap across the enormous sea."
+   },
+   {
+    "who": "JAMBAVAN",
+    "text": "Hanuman, you have forgotten the measure of your own strength. Remember it now."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Hanuman grew in confidence and prepared himself on a mountain height."
+   },
+   {
+    "who": "HANUMAN",
+    "text": "For Rama, for Sita, and for the hope entrusted to us, I will go."
+   },
+   {
+    "who": "ANGADA",
+    "text": "May the winds bear you safely over every danger."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "With a tremendous bound, Hanuman launched himself toward the distant island."
+   }
+  ],
+  "duration": 244.074
+ },
+ {
+  "id": 29,
+  "act": 5,
+  "kanda": "SUNDARA KANDA",
+  "actName": "Across the Sea",
+  "name": "Hanuman Over the Ocean",
+  "setting": "ocean",
+  "cast": [
+   "hanuman"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Hanuman soared above the sea, past waves and clouds, with Lanka still hidden beyond the horizon."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "He encountered beings who tested his wisdom, courage and ability to change his form."
+   },
+   {
+    "who": "HANUMAN",
+    "text": "Speed is useful, but judgment must guide it."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "He escaped obstacles without forgetting the mission that had brought him there."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The glittering island finally came into sight beneath him."
+   },
+   {
+    "who": "HANUMAN",
+    "text": "There is Lanka. Somewhere inside those walls, Sita waits."
+   }
+  ],
+  "duration": 202.327
+ },
+ {
+  "id": 30,
+  "act": 5,
+  "kanda": "SUNDARA KANDA",
+  "actName": "Across the Sea",
+  "name": "The Golden City",
+  "setting": "lanka",
+  "cast": [
+   "hanuman",
+   "ravana"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Lanka shone with towers, gates, streets and richly adorned palaces."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Entering secretly, Hanuman searched among courts, chambers and gardens."
+   },
+   {
+    "who": "HANUMAN",
+    "text": "Grandeur hides neither wrongdoing nor fear."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "He saw the formidable presence of Ravana but found no trace of Sita in the royal rooms."
+   },
+   {
+    "who": "RAVANA",
+    "text": "This city has resisted gods and kings. Who could challenge it?"
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Hanuman continued through the dark toward a grove of ashoka trees."
+   }
+  ],
+  "duration": 211.604
+ },
+ {
+  "id": 31,
+  "act": 5,
+  "kanda": "SUNDARA KANDA",
+  "actName": "Across the Sea",
+  "name": "Sita in the Ashoka Grove",
+  "setting": "ashoka",
+  "cast": [
+   "sita",
+   "hanuman"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Beneath an ashoka tree, Hanuman discovered Sita, sorrowful yet unyielding amid her guards."
+   },
+   {
+    "who": "SITA",
+    "text": "Each passing day is another day apart from Rama, but I will not abandon my heart."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Hanuman concealed himself, watching and waiting for a safe moment to approach."
+   },
+   {
+    "who": "HANUMAN",
+    "text": "She has endured fear without surrendering her will."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "He spoke gently of Rama so that she might recognize a friend."
+   },
+   {
+    "who": "SITA",
+    "text": "Who speaks of my husband in a place built to imprison me?"
+   }
+  ],
+  "duration": 220.881
+ },
+ {
+  "id": 32,
+  "act": 5,
+  "kanda": "SUNDARA KANDA",
+  "actName": "Across the Sea",
+  "name": "Ravana’s Threat",
+  "setting": "ashoka",
+  "cast": [
+   "ravana",
+   "sita"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Ravana came to the grove, seeking to win Sita through promises, power and threats."
+   },
+   {
+    "who": "RAVANA",
+    "text": "You could live in splendour. Why refuse the ruler of Lanka?"
+   },
+   {
+    "who": "SITA",
+    "text": "Riches cannot purchase loyalty. My choice has already been made."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Her refusal angered him, and he departed after threatening consequences."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Those guarding Sita argued and intimidated her; some also showed her kindness."
+   },
+   {
+    "who": "SITA",
+    "text": "I am afraid, but fear will not decide what is right."
+   }
+  ],
+  "duration": 230.159
+ },
+ {
+  "id": 33,
+  "act": 5,
+  "kanda": "SUNDARA KANDA",
+  "actName": "Across the Sea",
+  "name": "The Ring and the Message",
+  "setting": "ashoka",
+  "cast": [
+   "hanuman",
+   "sita"
+  ],
+  "beats": [
+   {
+    "who": "HANUMAN",
+    "text": "I am Hanuman, a messenger of Rama. This ring is his sign of trust."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Sita received the ring with tears, recognizing the memory of home in a small token."
+   },
+   {
+    "who": "SITA",
+    "text": "Tell him I remain steadfast. Tell him how little time feels left to me."
+   },
+   {
+    "who": "HANUMAN",
+    "text": "I can carry you away if you wish."
+   },
+   {
+    "who": "SITA",
+    "text": "I must be restored by Rama, with the wrong answered openly."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Sita gave Hanuman a jewel and a message to take back across the sea."
+   }
+  ],
+  "duration": 239.436
+ },
+ {
+  "id": 34,
+  "act": 5,
+  "kanda": "SUNDARA KANDA",
+  "actName": "Across the Sea",
+  "name": "The Burning of Lanka",
+  "setting": "lanka",
+  "cast": [
+   "hanuman",
+   "ravana"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "After destroying part of the grove, Hanuman fought the warriors sent to seize him."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "He allowed himself to be bound and brought before Ravana’s court."
+   },
+   {
+    "who": "HANUMAN",
+    "text": "Return Sita. You can still turn away from disaster."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Ravana ordered a punishment; fire was set to Hanuman’s tail."
+   },
+   {
+    "who": "HANUMAN",
+    "text": "Then let this flame show the city what your arrogance has invited."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Hanuman escaped across rooftops, setting many buildings ablaze before departing."
+   }
+  ],
+  "duration": 197.689
+ },
+ {
+  "id": 35,
+  "act": 5,
+  "kanda": "SUNDARA KANDA",
+  "actName": "Across the Sea",
+  "name": "News of Hope",
+  "setting": "pampa",
+  "cast": [
+   "hanuman",
+   "rama",
+   "lakshmana"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Hanuman returned to the waiting search party and hurried to Rama."
+   },
+   {
+    "who": "HANUMAN",
+    "text": "I found Sita. She lives in Lanka, and she sent this jewel to you."
+   },
+   {
+    "who": "RAMA",
+    "text": "Then grief has given way to purpose. Tell me everything you saw."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Hanuman described her courage, the city’s defences and the urgency of a rescue."
+   },
+   {
+    "who": "LAKSHMANA",
+    "text": "Our road is across the ocean. The army must move."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Rama gathered the vanaras and began the march toward Lanka."
+   }
+  ],
+  "duration": 206.966
+ },
+ {
+  "id": 36,
+  "act": 6,
+  "kanda": "YUDDHA KANDA",
+  "actName": "The Great War",
+  "name": "The March to the Sea",
+  "setting": "coast",
+  "cast": [
+   "rama",
+   "lakshmana",
+   "sugriva"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Rama led the great vanara army south until the ocean blocked their path."
+   },
+   {
+    "who": "SUGRIVA",
+    "text": "Our numbers are vast, but a sea cannot be defeated like an army."
+   },
+   {
+    "who": "RAMA",
+    "text": "We must seek a way across without abandoning our purpose."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Across the water, Ravana’s advisers debated whether Sita should be returned."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Vibhishana, Ravana’s brother, urged peace and was rejected."
+   },
+   {
+    "who": "VIBHISHANA",
+    "text": "Power that ignores justice destroys the hand that holds it."
+   }
+  ],
+  "duration": 216.243
+ },
+ {
+  "id": 37,
+  "act": 6,
+  "kanda": "YUDDHA KANDA",
+  "actName": "The Great War",
+  "name": "Vibhishana’s Refuge",
+  "setting": "coast",
+  "cast": [
+   "vibhishana",
+   "rama",
+   "sugriva"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Vibhishana crossed the sea and sought shelter with Rama’s army."
+   },
+   {
+    "who": "SUGRIVA",
+    "text": "He is Ravana’s brother. How do we know this is not a trap?"
+   },
+   {
+    "who": "HANUMAN",
+    "text": "We should test his words, but not refuse him merely because of his birth."
+   },
+   {
+    "who": "RAMA",
+    "text": "One who sincerely seeks protection should not be abandoned."
+   },
+   {
+    "who": "VIBHISHANA",
+    "text": "I cannot serve my brother’s wrong any longer."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Rama welcomed him, gaining both an ally and knowledge of Lanka."
+   }
+  ],
+  "duration": 225.52
+ },
+ {
+  "id": 38,
+  "act": 6,
+  "kanda": "YUDDHA KANDA",
+  "actName": "The Great War",
+  "name": "The Bridge to Lanka",
+  "setting": "bridge",
+  "cast": [
+   "rama",
+   "hanuman",
+   "nala"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "The vanaras gathered wood, stone and earth, building a crossing under Nala’s direction."
+   },
+   {
+    "who": "NALA",
+    "text": "Keep the stones moving. The bridge must hold an army and the hope of a nation."
+   },
+   {
+    "who": "HANUMAN",
+    "text": "Every hand is needed; every burden counts."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Across the restless sea, the causeway stretched toward Lanka."
+   },
+   {
+    "who": "RAMA",
+    "text": "What seems impossible alone becomes possible through united effort."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The army crossed and faced the city where Sita remained captive."
+   }
+  ],
+  "duration": 234.797
+ },
+ {
+  "id": 39,
+  "act": 6,
+  "kanda": "YUDDHA KANDA",
+  "actName": "The Great War",
+  "name": "The Siege",
+  "setting": "battle",
+  "cast": [
+   "rama",
+   "lakshmana",
+   "ravana"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "With war now unavoidable, armies met beneath the walls of Lanka."
+   },
+   {
+    "who": "RAVANA",
+    "text": "Let the defenders of Lanka show these intruders their strength."
+   },
+   {
+    "who": "LAKSHMANA",
+    "text": "Our aim is not plunder. It is to end the abduction and bring Sita home."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Warriors fought in dust and flame. The conflict brought courage, terror and loss to both sides."
+   },
+   {
+    "who": "RAMA",
+    "text": "Protect those who can no longer fight. Do not let rage erase restraint."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Still the battles intensified, and Ravana committed his strongest champions."
+   }
+  ],
+  "duration": 244.074
+ },
+ {
+  "id": 40,
+  "act": 6,
+  "kanda": "YUDDHA KANDA",
+  "actName": "The Great War",
+  "name": "Kumbhakarna",
+  "setting": "battle",
+  "cast": [
+   "kumbhakarna",
+   "rama",
+   "hanuman"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Ravana’s mighty brother Kumbhakarna was awakened to face the invading army."
+   },
+   {
+    "who": "KUMBHAKARNA",
+    "text": "My brother’s choice brought us here, but I will not flee my duty to defend my people."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "He struck the vanaras with immense force, and the field shook beneath his steps."
+   },
+   {
+    "who": "HANUMAN",
+    "text": "Stand firm! Draw him away from those who cannot escape!"
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Rama confronted the enormous warrior and ultimately brought him down."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The death of Kumbhakarna left the defenders of Lanka reeling."
+   }
+  ],
+  "duration": 202.327
+ },
+ {
+  "id": 41,
+  "act": 6,
+  "kanda": "YUDDHA KANDA",
+  "actName": "The Great War",
+  "name": "Indrajit and Lakshmana",
+  "setting": "battle",
+  "cast": [
+   "lakshmana",
+   "indrajit",
+   "hanuman"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Ravana’s son Indrajit used powerful weapons and illusion against Rama’s army."
+   },
+   {
+    "who": "INDRAJIT",
+    "text": "You cannot defeat an enemy you cannot find."
+   },
+   {
+    "who": "LAKSHMANA",
+    "text": "Then I must keep my mind clear when my eyes deceive me."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Wounds and exhaustion spread through the army, and healing herbs were urgently sought."
+   },
+   {
+    "who": "HANUMAN",
+    "text": "I will cross every mountain to bring help in time."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "With aid restored, Lakshmana confronted Indrajit and defeated him in combat."
+   }
+  ],
+  "duration": 211.604
+ },
+ {
+  "id": 42,
+  "act": 6,
+  "kanda": "YUDDHA KANDA",
+  "actName": "The Great War",
+  "name": "Ravana’s Fall and the Return",
+  "setting": "coronation",
+  "cast": [
+   "rama",
+   "sita",
+   "ravana",
+   "hanuman"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "At last Rama and Ravana faced each other as the battle for Lanka reached its end."
+   },
+   {
+    "who": "RAVANA",
+    "text": "I will not yield the victory you have come to claim."
+   },
+   {
+    "who": "RAMA",
+    "text": "Your choices led to this field. Let the fighting end."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Rama struck Ravana down. Vibhishana was installed as Lanka’s ruler."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Sita and Rama were reunited, but her ordeal was followed by a painful demand for proof of fidelity; she appealed to fire as witness."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "After the fourteen years, they returned to Ayodhya, where Rama was crowned king."
+   }
+  ],
+  "duration": 220.881
+ },
+ {
+  "id": 43,
+  "act": 7,
+  "kanda": "UTTARA KANDA",
+  "actName": "The Final Journey",
+  "name": "Old Stories of Lanka",
+  "setting": "lanka",
+  "cast": [
+   "ravana",
+   "vibhishana"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "The later book looks backward, recounting the ancestry and ambitions that shaped Ravana and his family."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Ravana’s austerities and boons helped him rise to power; his victories made his arrogance grow."
+   },
+   {
+    "who": "VIBHISHANA",
+    "text": "Great gifts do not free us from responsibility for what we choose."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The origins of allies and enemies become part of a wider history of gods, sages and kings."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The conquest of Lanka was not a single quarrel but the end of many older rivalries."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "These memories cast a shadow across Rama’s newly peaceful reign."
+   }
+  ],
+  "duration": 230.159
+ },
+ {
+  "id": 44,
+  "act": 7,
+  "kanda": "UTTARA KANDA",
+  "actName": "The Final Journey",
+  "name": "Peace in Ayodhya",
+  "setting": "city",
+  "cast": [
+   "rama",
+   "sita",
+   "lakshmana"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Rama governed Ayodhya, listening carefully to the welfare and fears of his subjects."
+   },
+   {
+    "who": "RAMA",
+    "text": "A king’s happiness cannot be separated from the lives entrusted to him."
+   },
+   {
+    "who": "SITA",
+    "text": "Peace won through suffering should be protected with compassion."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Yet public whispers about Sita’s time in Lanka reached the court."
+   },
+   {
+    "who": "LAKSHMANA",
+    "text": "The truth of her fidelity is known to us. Why heed cruel speculation?"
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Rama struggled between his duties as husband and king, and his next choice would bring great harm."
+   }
+  ],
+  "duration": 239.436
+ },
+ {
+  "id": 45,
+  "act": 7,
+  "kanda": "UTTARA KANDA",
+  "actName": "The Final Journey",
+  "name": "Sita Sent Away",
+  "setting": "forest",
+  "cast": [
+   "sita",
+   "lakshmana"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Despite Sita’s innocence, Rama decided to send her away because of public suspicion."
+   },
+   {
+    "who": "SITA",
+    "text": "What wrong have I done that love should end in abandonment?"
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Lakshmana, grieving, accompanied her to the forest and disclosed the king’s order."
+   },
+   {
+    "who": "LAKSHMANA",
+    "text": "I carry words that wound me as deeply as they wound you."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Sita was left near the hermitage of Valmiki, where she found shelter."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The injustice of her banishment remains one of the epic’s most troubling moral questions."
+   }
+  ],
+  "duration": 197.689
+ },
+ {
+  "id": 46,
+  "act": 7,
+  "kanda": "UTTARA KANDA",
+  "actName": "The Final Journey",
+  "name": "Lava and Kusha",
+  "setting": "hermitage",
+  "cast": [
+   "sita",
+   "lava",
+   "kusha",
+   "valmiki"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "At Valmiki’s hermitage, Sita gave birth to twin sons, Lava and Kusha."
+   },
+   {
+    "who": "SITA",
+    "text": "Grow into people who are kind to those who cannot speak for themselves."
+   },
+   {
+    "who": "VALMIKI",
+    "text": "You will learn not only skill and sacred learning, but the story of your own lineage."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Valmiki taught the boys a poem recounting Rama’s life."
+   },
+   {
+    "who": "LAVA",
+    "text": "We will remember its victories and its sorrows."
+   },
+   {
+    "who": "KUSHA",
+    "text": "And sing it so that others may ask what duty means."
+   }
+  ],
+  "duration": 206.966
+ },
+ {
+  "id": 47,
+  "act": 7,
+  "kanda": "UTTARA KANDA",
+  "actName": "The Final Journey",
+  "name": "The Song Before the King",
+  "setting": "court",
+  "cast": [
+   "rama",
+   "lava",
+   "kusha"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "During a great royal sacrifice, two young singers performed Valmiki’s Ramayana before the assembled court."
+   },
+   {
+    "who": "LAVA",
+    "text": "Listen to the story of a prince who lived by promises that brought both honour and pain."
+   },
+   {
+    "who": "KUSHA",
+    "text": "Listen also to those who bore the consequences of his choices."
+   },
+   {
+    "who": "RAMA",
+    "text": "These words are strangely close to my own life. Who has taught you this song?"
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Rama learned that the singers were his sons."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Their song restored the family’s history to public hearing, but a lasting reunion remained uncertain."
+   }
+  ],
+  "duration": 216.243
+ },
+ {
+  "id": 48,
+  "act": 7,
+  "kanda": "UTTARA KANDA",
+  "actName": "The Final Journey",
+  "name": "Sita’s Final Witness",
+  "setting": "earth",
+  "cast": [
+   "sita",
+   "rama",
+   "valmiki"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "Sita was called to establish her purity before the gathered people once more."
+   },
+   {
+    "who": "SITA",
+    "text": "I have kept faith in my heart and conduct. Let the Earth that gave me life bear witness."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "According to the epic, the Earth received Sita, bringing her suffering to its final end."
+   },
+   {
+    "who": "RAMA",
+    "text": "Sita!"
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The gathering was struck by sorrow. The triumphs of kingship could not undo the cost of this separation."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The story asks its audience to consider the distance between public duty and personal justice."
+   }
+  ],
+  "duration": 225.52
+ },
+ {
+  "id": 49,
+  "act": 7,
+  "kanda": "UTTARA KANDA",
+  "actName": "The Final Journey",
+  "name": "The Sarayu and the Story",
+  "setting": "sarayu",
+  "cast": [
+   "rama",
+   "lakshmana",
+   "hanuman"
+  ],
+  "beats": [
+   {
+    "who": "NARRATOR",
+    "text": "In the final movement of the epic, Rama faced the passing of those closest to him and the ending of his reign."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Lakshmana’s departure became another painful turning point, followed by Rama’s decision to leave earthly life."
+   },
+   {
+    "who": "RAMA",
+    "text": "What remains of a life is not a crown, but the actions remembered by others."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "Rama approached the Sarayu, and the epic describes his departure in divine terms."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "The legend endures through Sita’s strength, Hanuman’s devotion, Bharata’s loyalty and the difficult choices of Rama."
+   },
+   {
+    "who": "NARRATOR",
+    "text": "So the Ramayana closes, but its questions about love, justice and duty remain alive."
+   }
+  ],
+  "duration": 234.798
+ }
+];
+(function(){
+const $=id=>document.getElementById(id),canvas=$('film'),g=canvas.getContext('2d',{alpha:false});
+const W=1280,H=720,TAU=Math.PI*2,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)},mix=(a,b,u)=>a+(b-a)*u;
+let starts=[],total=0;CHAPTERS.forEach(ch=>{starts.push(total);total+=ch.duration});
+let t=0,playing=false,speed=1,cc=true,voiceEnabled=true,musicEnabled=false,last=performance.now(),lastPaint=0,lastVoiceKey='',lastChapter=-1,lastBeat=-1,armed=false;
+let audioCtx=null,gain=null,oscillators=[];
+function stamp(s){s=Math.floor(Math.max(0,s));return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,'0')).join(':')}
+$('duration').textContent=stamp(total);
+const ACTS=[...new Set(CHAPTERS.map(c=>c.kanda))];const buttonRefs=[];
+ACTS.forEach((act,a)=>{const det=document.createElement('details');det.className='act';det.open=a===0;const summary=document.createElement('summary');summary.textContent='0'+(a+1)+' · '+act;const count=document.createElement('span');count.textContent='7 chapters';summary.append(count);det.append(summary);CHAPTERS.forEach((c,i)=>{if(c.kanda!==act)return;const btn=document.createElement('button');btn.className='chapter-button';btn.textContent=String(c.id).padStart(2,'0')+'  '+c.name;btn.onclick=()=>jump(i);det.append(btn);buttonRefs[i]={btn,det}});$('chapters').append(det)});
+function locate(time){let lo=0,hi=CHAPTERS.length-1;while(lo<=hi){const mid=(lo+hi)>>1;if(time<starts[mid])hi=mid-1;else if(time>=starts[mid]+CHAPTERS[mid].duration)lo=mid+1;else{const c=CHAPTERS[mid];return {i:mid,c,p:time-starts[mid],u:(time-starts[mid])/c.duration}}}let i=CHAPTERS.length-1,c=CHAPTERS[i];return{i,c,p:c.duration,u:1}}
+function skyGradient(a,b,c){let o=g.createLinearGradient(0,0,0,720);o.addColorStop(0,a);o.addColorStop(.57,b);o.addColorStop(1,c);return o}
+function fill(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function ellipse(x,y,rx,ry,c,stroke=null,sw=2){g.beginPath();g.ellipse(x,y,Math.max(.01,rx),Math.max(.01,ry),0,0,TAU);if(c){g.fillStyle=c;g.fill()}if(stroke){g.lineWidth=sw;g.strokeStyle=stroke;g.stroke()}}
+function line(x,y,x2,y2,color,width=2){g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke()}
+function poly(ps,color,stroke=null,width=2){g.beginPath();ps.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();if(color){g.fillStyle=color;g.fill()}if(stroke){g.lineWidth=width;g.strokeStyle=stroke;g.stroke()}}
+function rect(x,y,w,h,r,color,stroke=null){g.beginPath();g.roundRect(x,y,w,h,r);if(color){g.fillStyle=color;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
+function glow(x,y,r,c){let gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,c);gr.addColorStop(1,'#0000');fill(x-r,y-r,2*r,2*r,gr)}
+function noise(n){let a=Math.sin(n*42.357+7.139)*43758.5453;return a-Math.floor(a)}
+function drawSky(m,tt){const colors={gold:['#364267','#e49b75','#f9d4a0'],sunrise:['#202e4a','#e68a7a','#f7ce9e'],day:['#315a8d','#83c5ca','#e8e2ba'],dusk:['#1d2853','#ac5369','#f5a979'],night:['#070e25','#283b65','#655c85'],storm:['#121d30','#40536c','#768296'],fire:['#170f26','#7c3a54','#e58b5d'],moon:['#08152f','#2c4165','#69849d']};let c=colors[m]||colors.day;fill(0,0,W,H,skyGradient(...c));let dark=['night','storm','moon'].includes(m),x=(m==='sunrise'?1000:980)+Math.sin(tt*.02)*25,y=m==='sunrise'?245:m==='dusk'?330:170;
+glow(x,y,dark?200:265,dark?'#b5d4ff35':'#ffe3a952');ellipse(x,y,dark?58:75,dark?58:75,dark?'#e0e9fb':'#ffe5a3');if(dark){ellipse(x+19,y-12,55,57,c[0]);for(let i=0;i<85;i++){let sx=noise(i+130)*W,sy=noise(i+303)*420;ellipse(sx,sy,1+noise(i+200)*1.3,1,'#e6ecfa6e')}}
+for(let i=0;i<9;i++){let cx=(i*195+tt*(i%2?3.1:-2.1)+4500)%1540-130,cy=90+(i%3)*62;ellipse(cx,cy,90,19,dark?'#c1cee40c':'#fff8dd1b');ellipse(cx-28,cy-9,49,23,dark?'#c1cee413':'#fff8dd1b');ellipse(cx+31,cy-17,50,26,dark?'#c1cee413':'#fff8dd1b')}}
+function hills(tt,water=false){for(let k=0;k<3;k++){let y=390+k*72;g.beginPath();g.moveTo(0,H);g.lineTo(0,y);for(let x=0;x<=W;x+=12)g.lineTo(x,y+Math.sin(x/170+k*1.7+tt*.012)*22+Math.sin(x/63+k)*8);g.lineTo(W,H);g.closePath();g.fillStyle=['#4c6681','#324f67','#244351'][k];g.fill()}if(!water)fill(0,568,W,152,'#29463e')}
+function tower(x,y,s=1,c='#d6a07e'){g.save();g.translate(x,y);g.scale(s,s);fill(-45,-180,90,180,c);poly([[-61,-179],[0,-270],[61,-179]],'#e6b88e','#7a566a',4);poly([[-26,-249],[0,-318],[26,-249]],'#f7d7a0','#795566',3);ellipse(0,-318,6,8,'#ffedac');rect(-22,-112,44,112,25,'#574b61','#f1ce9f');for(let i=-1;i<=1;i++)ellipse(i*25,-166,5,5,'#fff0b1');g.restore()}
+function palace(tt,color='#c18b76'){hills(tt);fill(115,338,1060,280,color);for(let i=0;i<8;i++){let x=158+i*133;rect(x,395,64,175,35,'#544660','#f3d2a055');rect(x+12,422,40,134,16,'#324259');tower(165+i*142,340,i%3===0?1.09:.82,i%2?'#e7b18c':'#c08e83')}fill(110,560,1070,32,'#efc69c');for(let i=0;i<24;i++){let x=126+i*44;line(x,365,x,389,'#f8dba4',2)}
+for(let i=0;i<75;i++){let x=noise(i*13)*W,y=290+noise(i*19)*265;ellipse(x,y,1.9,1.7,'#ffe5ae8e')}}
+function tree(x,y,s,tt,dark=false){g.save();g.translate(x,y);g.scale(s,s);poly([[-20,20],[-24,-290],[-48,-324],[-21,-309],[-12,-425],[8,-425],[12,-308],[45,-352],[35,-307],[22,20]],dark?'#28323c':'#3b4e51','#1b2a35',3);for(let i=0;i<13;i++){let a=i*2.32,rr=72+noise(i*17+x)*72,xx=Math.cos(a)*rr,yy=-348+Math.sin(a)*85;ellipse(xx+Math.sin(tt*.3+i)*4,yy,70,44,dark?'#143c43':'#39685e');ellipse(xx-12,yy-14,32,20,dark?'#2b5951':'#598770')}g.restore()}
+function forest(tt,dark=false){drawSky(dark?'night':'day',tt);hills(tt);for(let i=0;i<12;i++)tree(50+i*122+Math.sin(tt*.025)*11,610,.67,tt);fill(0,615,W,105,dark?'#1c3434':'#324d41');for(let i=0;i<4;i++)tree(-160+i*450,735,1.05,tt,true);for(let i=0;i<60;i++){let x=noise(i*13)*W,y=623+noise(i*17)*97;line(x,y,x+2,y-10,'#a8bb775e',1.3)}}
+function hermitage(tt){forest(tt);for(let i=0;i<3;i++){let x=340+i*350;poly([[x-115,563],[x,415],[x+115,563]],'#c2ad79','#4d5b53',6);fill(x-95,564,190,113,'#86704c');rect(x-18,593,36,84,14,'#3e342f','#dbb98d');for(let q=0;q<8;q++)line(x-80+q*20,564,x-80+q*20,672,'#9b8055',2)}glow(625,590,200,'#ffe3a422')}
+function river(tt){drawSky('dusk',tt);hills(tt,true);fill(0,455,W,265,skyGradient('#6889a5','#3d608a','#273b5e'));for(let i=0;i<150;i++){let x=(noise(i*11)*W+tt*(i%4+1)*9)%W,y=470+noise(i*31)*245;line(x,y,x+18+noise(i*3)*82,y,'#f8d4a73e',1.2)}poly([[0,470],[125,440],[280,490],[200,560],[0,590]],'#475c51');poly([[1085,490],[1280,440],[1280,720],[1050,720]],'#465c51')}
+function coast(tt){drawSky('dusk',tt);hills(tt,true);fill(0,470,W,250,'#37627e');for(let i=0;i<100;i++){let x=noise(i+20)*W,y=485+noise(i+100)*230;line(x,y,x+noise(i+300)*90,y,'#dfdaaf41',1.4)}poly([[0,530],[330,485],[385,720],[0,720]],'#4b6658');for(let i=0;i<8;i++)tree(i*58-80,600,.31,tt)}
+function ocean(tt){drawSky('day',tt);fill(0,395,W,325,'#2d6689');for(let j=0;j<4;j++){let y=430+j*80;for(let i=0;i<16;i++){let x=i*97+Math.sin(tt*.8+j+i)*25;g.beginPath();g.moveTo(x-36,y);g.quadraticCurveTo(x+4,y-15+Math.sin(tt*1.7+i)*8,x+56,y+4);g.strokeStyle=j<2?'#b8d9dc5e':'#e3e7c15d';g.lineWidth=3+j*.2;g.stroke()}}for(let i=0;i<22;i++){let x=(noise(i)*W+tt*(i%4+2)*17)%W,y=400+noise(i+10)*310;ellipse(x,y,3,2,'#f5e1b881')}}
+function lanka(tt,burning=false){drawSky(burning?'fire':'gold',tt);hills(tt);fill(0,500,W,220,burning?'#332a3b':'#54475d');for(let i=0;i<13;i++){let x=38+i*104,hh=105+noise(i)*145;fill(x,560-hh,82,hh,burning?'#573c49':'#ac7c6e');poly([[x-8,560-hh],[x+41,505-hh],[x+90,560-hh]],burning?'#a45e5d':'#deb585');ellipse(x+41,500-hh,5,8,'#fae0a3');for(let j=0;j<4;j++)ellipse(x+14+j*16,500-hh+55,4,12,'#f8c887')}
+for(let i=0;i<9;i++)tower(110+i*132,470,.8,burning?'#a0625c':'#ecc080');if(burning){for(let i=0;i<26;i++){let x=noise(i*32)*W,y=480+noise(i*48)*170;fire(x,y,tt,55+noise(i)*80)}}}
+function fire(x,y,tt,size=85){glow(x,y,size*1.5,'#ff883a54');for(let i=0;i<6;i++){let x0=x+(i-3)*size/9;poly([[x0-size/8,y],[x0+Math.sin(tt*3+i)*size/10,y-size*.8-noise(i)*size*.4],[x0+size/7,y]],i%2?'#ffbd58':'#f27c3d')}}
+function grove(tt){forest(tt,true);for(let i=0;i<11;i++){let x=50+i*125;tree(x,570,.72,tt);for(let j=0;j<10;j++){let x0=x+Math.cos(j*2.5)*60,y0=260+Math.sin(j*2.5)*35;ellipse(x0,y0,6,5,'#ee819d')}}fill(0,660,W,60,'#363b39');for(let i=0;i<19;i++){let x=noise(i*3)*W,y=noise(i*7)*500;ellipse(x+Math.sin(tt+i)*13,y+Math.cos(tt*.4+i)*13,4,2.5,'#f4a3ad')}}
+function battle(tt){drawSky('storm',tt);hills(tt);fill(0,565,W,155,'#504b4d');for(let i=0;i<22;i++){let x=i*65+Math.sin(i)*15;poly([[x-11,575],[x,485-noise(i)*90],[x+14,575]],i%2?'#4a3a46':'#6c5050');line(x,525,x+Math.sin(tt+i)*11,610,'#c3a086',2)}for(let i=0;i<18;i++)fire(noise(i)*W,600+noise(i+10)*80,tt,22);for(let i=0;i<7;i++){let x=(tt*95+i*213)%1580-170,y=215+noise(i)*200;line(x,y,x+55,y-20,'#fbd49a',3)}}
+function bridge(tt){ocean(tt);for(let i=0;i<14;i++){let y=540+i*18,ww=530+i*23;poly([[640-ww/2,y],[640+ww/2,y],[720+ww/2,y+21],[560-ww/2,y+21]],i%2?'#81766f':'#ae9c82','#5f696f',2)}for(let i=0;i<30;i++){let x=noise(i)*W,y=530+noise(i+40)*190;ellipse(x,y,17+noise(i)*13,6,'#b7b9a46c')}}
+function earth(tt){drawSky('dusk',tt);hills(tt);fill(0,590,W,130,'#5e544f');for(let i=0;i<50;i++){let x=noise(i*11)*W;ellipse(x,612+noise(i+80)*65,5,3,'#d8b277')};glow(646,575,280,'#edcc887a');ellipse(646,600,170,22,'#ffce86a0');for(let i=0;i<36;i++){let a=i*TAU/36,rr=125+Math.sin(tt+i)*10;ellipse(640+Math.cos(a)*rr,520+Math.sin(a)*rr*.4,3,5,'#ffe1a495')}}
+function tempMithila(tt){drawSky('gold',tt);palace(tt,'#d9a87b');rect(0,590,W,130,'#795064');for(let i=0;i<7;i++){let x=70+i*190;line(x,540,x,670,'#e7bd8b',15);ellipse(x,515,20,20,'#ffe2a7')}for(let i=0;i<36;i++){let x=(noise(i)*1280+tt*15)%W,y=(noise(i+100)*550+tt*9)%590;ellipse(x,y,5,3,'#ffe3abbb')}}
+function throne(tt){drawSky('gold',tt);fill(0,0,W,H,'#17112480');for(let i=0;i<9;i++){let x=i*161+5;rect(x,0,44,710,0,'#755867');rect(x+10,0,23,710,0,'#aa8275');rect(x-10,16,65,28,10,'#e5b787')}for(let i=0;i<4;i++){let x=180+i*300;rect(x,90,160,320,80,'#fff0bd33','#f2bd8b');glow(x+80,290,140,'#ffdbb22b')}fill(0,574,W,146,'#43314c');poly([[440,720],[560,390],[710,390],[850,720]],'#89556c','#cda17d');rect(540,419,210,99,18,'#b7876f','#fae0a9');poly([[545,413],[645,335],[750,413]],'#d8b68c','#f9dfaa',4);for(let i=0;i<17;i++)ellipse(490+i*21,510,4,4,'#ffe9ad')}
+function kishkindha(tt){drawSky('dusk',tt);hills(tt);for(let j=0;j<9;j++){let x=j*150+40;poly([[x-55,570],[x-12,350-noise(j)*100],[x+43,570]],'#384b5f');ellipse(x+13,390,25,25,'#d1ad72')}fill(0,595,W,125,'#404c43');for(let i=0;i<7;i++)tree(i*210,660,.40,tt)}
+function sarayu(tt){river(tt);glow(655,490,250,'#fff0b85e');for(let i=0;i<32;i++){let x=(noise(i)*W+tt*14)%W,y=360+noise(i+30)*300;ellipse(x,y,3.5,3,'#eee7be8e')}}
+function bg(ch,tt){const s=ch.setting;switch(s){case'city':drawSky('sunrise',tt);palace(tt);break;case'court':case'coronation':throne(tt);break;case'chamber':throne(tt);fill(0,0,W,H,'#08071fb9');for(let i=0;i<12;i++)fire(i*116+55,350,tt,20);break;case'balcony':drawSky('moon',tt);hills(tt);fill(0,570,W,150,'#827283');for(let i=0;i<9;i++)rect(i*160+20,537,35,132,8,'#cfab8d');break;case'mithila':tempMithila(tt);break;case'hermitage':hermitage(tt);break;case'forest':case'road':case'chitrakuta':forest(tt,s==='forest' && ch.act>2);break;case'pampa':forest(tt);ellipse(680,590,300,60,'#76a2aa99');break;case'river':sarayu(tt);break;case'ashoka':grove(tt);break;case'ocean':ocean(tt);break;case'coast':coast(tt);break;case'lanka':lanka(tt,ch.name==='The Burning of Lanka');break;case'battle':battle(tt);break;case'bridge':bridge(tt);break;case'kishkindha':kishkindha(tt);break;case'earth':earth(tt);break;case'sarayu':sarayu(tt);break;default:forest(tt)}}
+const P={rama:['#d7ac86','#e6b471','#586e91','#292942','#f8d79b'],sita:['#efc19b','#ad5d89','#edbb8d','#2d293d','#ffde9b'],lakshmana:['#cfa786','#92a36c','#557b7f','#25263a','#e9c78e'],dasharatha:['#c99c7c','#7b5270','#e0b785','#e7e2e2','#ffe3ac'],kausalya:['#e2b493','#b66b89','#e3bb7f','#282a41','#f9dca9'],kaikeyi:['#d5ab8b','#755783','#d99f82','#30283b','#e9c28d'],bharata:['#c99d81','#947b90','#597b9e','#24273d','#eed39b'],shatrughna:['#c6a080','#778d8b','#4d718c','#252a36','#e7d094'],vishvamitra:['#b69072','#c38b68','#b1aa83','#ede6da','#f9d39b'],narada:['#c69e7c','#8a738e','#b5b19a','#e3d9c6','#dfc394'],valmiki:['#bb9876','#aa8d69','#d0b391','#eeeeed','#f5d79c'],janaka:['#d0a17d','#9b6266','#e5b481','#ddd8d1','#f8d9a5'],agastya:['#ab886b','#aaa076','#d0ba92','#f1eee3','#f8d99e'],hanuman:['#dca67c','#b65c50','#f0c677','#543b32','#fbe2a1'],sugriva:['#bf8b70','#ba8963','#5f718e','#5e4034','#ead2a0'],vali:['#b78965','#96554c','#cb9853','#644b38','#ffe0ad'],tara:['#d7a17d','#8c537a','#ecc185','#34283a','#f5d398'],angada:['#c3926b','#82646f','#bf925b','#604e3a','#f1c993'],jambavan:['#977f68','#7b6261','#a79079','#53443b','#d9c38c'],shurpanakha:['#ba8576','#734c66','#bb6865','#2c263b','#e1b1a0'],ravana:['#a97c78','#552f5a','#b18b55','#211d2e','#f6bd6d'],maricha:['#aa8870','#9b8264','#bd9c6c','#48443c','#d2bc8f'],jatayu:['#bc9c83','#8f694b','#d4b174','#614e3d','#f3d698'],nala:['#be967b','#69887d','#d9a76d','#5c4e3d','#e4c18c'],vibhishana:['#bb8d81','#636d8e','#b59c87','#2a2636','#e8c388'],kumbhakarna:['#ac8275','#826268','#b18c67','#282432','#f0c889'],indrajit:['#b78879','#79526d','#b89a65','#2b2638','#e9c27e'],lava:['#d6af87','#5b827e','#d0ba81','#2a2a40','#ebca88'],kusha:['#cda785','#78846e','#d5b28d','#28283c','#f0d9a1']};
+function person(n,x,y,scale,tt,opts={}){const pal=P[n]||P.rama,[skin,robe,shawl,hair,gold]=pal;const monkey=['hanuman','vali','sugriva','angada','nala','jambavan'].includes(n),bird=n==='jatayu',evil=['ravana','shurpanakha','indrajit','kumbhakarna'].includes(n),royal=['dasharatha','janaka','ravana','vali','sugriva','bharata'].includes(n);let gender=['sita','kaikeyi','kausalya','tara','shurpanakha'].includes(n),old=['dasharatha','vishvamitra','valmiki','agastya','janaka','narada','jambavan'].includes(n);g.save();g.translate(x,y+Math.sin(tt*2.7+x)*3.5);g.scale((opts.flip?-1:1)*scale,scale);g.globalAlpha=opts.alpha??1;let sw=Math.sin(tt*4+x)*6,move=opts.walk?sw:0;ellipse(0,7,60,11,'#0c162859');
+if(n==='ravana'){for(let j=0;j<9;j++){let ax=(j-4)*44,ay=-245-Math.abs(j-4)*11;ellipse(ax,ay,22,28,'#4d3448','#b98966',3);ellipse(ax-8,ay,4,3,'#eb915e');ellipse(ax+8,ay,4,3,'#eb915e');poly([[ax-22,ay-22],[ax,ay-48],[ax+22,ay-22]],'#bd925e')}}
+if(monkey){g.beginPath();g.moveTo(30,-102);g.bezierCurveTo(145,-145,155,-23,101,-29);g.bezierCurveTo(70,-40,98,-95,137,-75);g.strokeStyle=hair;g.lineWidth=16;g.stroke()}
+if(bird){for(let side of [-1,1]){g.save();g.scale(side,1);poly([[0,-160],[128,-280],[192,-310],[153,-198],[215,-241],[145,-134],[38,-105]],'#ad835d','#352f39',5);g.restore()}}
+for(let side of [-1,1]){let xx=side*22;poly([[xx-13,-89],[xx+13,-89],[xx+18+move*side,0],[xx-11+move*side,0]],'#4e4451','#1c2639',3);ellipse(xx+3+move*side,0,20,9,'#2d3748')}
+poly([[-52,-174],[-36,-198],[35,-198],[53,-177],[41,-94],[-39,-94]],robe,'#292f48',3);poly([[-44,-169],[-17,-192],[47,-132],[30,-115]],shawl,'#ffffff1b',2);poly([[-34,-110],[37,-110],[40,-95],[-39,-95]],gold,'#393343',2);poly([[-39,-95],[-53,-77],[55,-77],[39,-94]],robe);
+for(let side of [-1,1]){g.save();g.translate(side*43,-162);g.rotate((opts.gesture?.30:-.06)*side + Math.sin(tt*(opts.gesture?3.3:1.9)+side)*(.09+(opts.gesture?.09:0)));poly([[-9,0],[9,0],[15,86],[2,104],[-12,85]],skin,'#2b3248',3);ellipse(3,101,12,14,skin);g.restore()}
+rect(-14,-205,28,39,9,skin);if(gender){poly([[-49,-266],[-65,-129],[-31,-166],[36,-162],[61,-126],[53,-270]],hair,'#202437',3)}ellipse(0,-247,53,68,hair,'#222537',4);ellipse(0,-243,46,56,skin,'#262b3b',2);ellipse(-45,-245,9,15,skin);ellipse(45,-245,9,15,skin);
+if(old){poly([[-36,-229],[-28,-185],[0,-150],[27,-183],[35,-227],[0,-188]],n==='jambavan'?'#7e665c':'#e3ddd1','#3c3644',2)}
+poly([[-45,-266],[-26,-294],[4,-297],[43,-268],[25,-276],[-2,-286],[-24,-270]],hair);
+for(let dx of [-21,21]){let blink=(Math.sin(tt*1.1+x/52)>.996);ellipse(dx,-250,14,blink?2:7,'#f9e9cd','#363047',2);if(!blink){ellipse(dx+2,-250,5,6,evil?'#a34441':'#313953');ellipse(dx+3,-252,1.8,2,'#fff9eb')}line(dx-13,-265,dx+13,-262,evil?'#52262f':'#3c3444',3)}
+line(0,-245,2,-232,'#a46e69',2);g.beginPath();g.moveTo(-12,-220);g.quadraticCurveTo(0,opts.speaking?-212-Math.abs(Math.sin(tt*6+x))*5:opts.gesture?-213:-217,12,-220);g.strokeStyle=evil?'#753847':'#8f6266';g.lineWidth=2;g.stroke();if(gender)ellipse(0,-269,3.5,5,'#b34e54');if(monkey){ellipse(0,-228,22,16,'#d5b58f');ellipse(0,-229,6,4,'#6c4b47')}
+if(royal||opts.crown){poly([[-46,-290],[-44,-314],[-23,-302],[-9,-331],[10,-302],[30,-329],[46,-306],[45,-289]],'#e4b469','#7e5f55',3);fill(-45,-292,90,14,'#b98654');for(let v of [-27,0,27])ellipse(v,-291,5,7,'#f7d39a')}
+else if(['rama','lakshmana','hanuman'].includes(n))line(-32,-281,32,-281,gold,4);
+if(['rama','lakshmana','bharata'].includes(n)){g.beginPath();g.arc(56,-155,94,-1.64,1.36);g.strokeStyle='#b38154';g.lineWidth=8;g.stroke();line(45,-250,73,-61,'#e4c59e',2)}
+if(n==='hanuman'){line(-23,-159,-64,-35,'#d1a460',12);ellipse(-62,-38,27,32,'#e6c17d','#845d5a',5);for(let i=0;i<8;i++)line(-81+i*4,-67,-81+i*4,-81,'#e1c385',2)}
+if(n==='ravana'){ellipse(0,-265,13,7,'#b64240');ellipse(0,-310,12,14,'#efc17a')}
+if(bird){poly([[-10,-230],[29,-221],[2,-210]],'#e5b269');ellipse(18,-241,7,7,'#d1b47a')}
+if(opts.speaking){glow(0,-240,95,'#ffe5a018');ellipse(0,-218,6,2+Math.abs(Math.sin(tt*6+x))*4,'#8d455e')}
+g.restore()}
+function particles(tt,kind){let n=kind==='battle'?60:kind==='ashoka'?38:kind==='coronation'||kind==='mithila'?46:20;for(let i=0;i<n;i++){let xx=(noise(i*37)*W+tt*(kind==='battle'?28:12)*(i%2?1:-1)+W*100)%W,yy=(noise(i*47)*H+tt*(12+noise(i)*10))%H;ellipse(xx,yy,kind==='battle'?1.3:3,kind==='battle'?1:2,kind==='battle'?'#fec49188':kind==='ashoka'?'#f6a5b5c2':'#fbe0a58d')}}
+function vignette(){let vg=g.createRadialGradient(640,345,120,640,350,830);vg.addColorStop(0,'#0000');vg.addColorStop(1,'#030710b9');fill(0,0,W,H,vg)}
+function draw(ch,global,local,idx){g.save();const p=local/ch.duration,cam=(idx%4),zoom=1.013+Math.sin(global*.047)*.014,tx=Math.sin(global*.081+cam)*11,ty=Math.cos(global*.036+cam)*6;g.translate(W/2,H/2);g.scale(zoom,zoom);g.translate(-W/2+tx,-H/2+ty);bg(ch,global);
+const beatStart=9,storySpan=ch.duration-20,beat=Math.min(ch.beats.length-1,Math.max(0,Math.floor((local-beatStart)/storySpan*ch.beats.length)));const active=ch.beats[beat]||ch.beats[0];const cast=ch.cast.slice(0,4);if(!cast.includes(active.who.toLowerCase())&&active.who!=='NARRATOR'&&P[active.who.toLowerCase()]){cast[Math.min(cast.length-1,3)]=active.who.toLowerCase()}
+const positions=cast.length===1?[648]:cast.length===2?[385,885]:cast.length===3?[300,645,955]:[245,495,760,1025];let ybase=['ocean','bridge','coast','river','sarayu'].includes(ch.setting)?660:ch.setting==='city'?650:667;
+cast.forEach((n,i)=>{let x=positions[i],speaker=n===active.who.toLowerCase(),walk=ch.setting==='road'||ch.name==='The March to the Sea'||ch.name==='The Leap Begins';let s=cast.length>=4?.87:cast.length===3?1.07:1.25;if(n==='kumbhakarna')s*=1.6;if(n==='ravana')s*=1.12;if(n==='jatayu')s*=1.05;if(n==='lava'||n==='kusha')s*=.78;
+let spread=13*Math.sin(global*.06+i*1.7),motion=walk?Math.sin(global*2+i)*14:0;person(n,x+spread+motion,ybase+(i%2)*8,s,global,{gesture:speaker,walk,flip:i>=cast.length/2,speaking:speaker,alpha:speaker?1:.92});});
+if(ch.setting==='ocean'&&cast.includes('hanuman')){glow(645,220,170,'#ffeab342');for(let i=0;i<28;i++){let x=(i*97+global*15)%W,y=430+noise(i)*120;ellipse(x,y,2,1,'#fbde96a5')}}
+if(ch.setting==='battle')for(let j=0;j<15;j++){let px=(noise(j*97)*W+global*80)%W,py=260+noise(j*13)*320;ellipse(px,py,3,2,'#ffcf8485')}
+particles(global,ch.setting);g.restore();vignette();const fIn=1-clamp(local/1.4),fOut=clamp((local-ch.duration+1.4)/1.4);fill(0,0,W,H,`rgba(5,7,15,${Math.max(fIn,fOut)*.83})`);return {beat,active}}
+function speak(text,key,who){if(!voiceEnabled||!playing||!('speechSynthesis' in window)||lastVoiceKey===key)return;lastVoiceKey=key;try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=who==='NARRATOR'?.83:.86;u.pitch=who==='RAVANA'?.72:who==='SITA'?1.09:.93;u.volume=.91;speechSynthesis.speak(u)}catch(e){}}
+function stopVoice(){lastVoiceKey='';try{speechSynthesis.cancel()}catch(e){}}
+function tone(){if(!playing||!musicEnabled)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!audioCtx){audioCtx=new AC();gain=audioCtx.createGain();gain.gain.value=.08;gain.connect(audioCtx.destination)}audioCtx.resume();oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];[130.81,196,261.63,392].forEach((f,i)=>{const o=audioCtx.createOscillator(),v=audioCtx.createGain();o.type=i===0?'sine':'triangle';o.frequency.value=f;v.gain.value=i===0?.12:.025;o.connect(v);v.connect(gain);o.start();oscillators.push(o)})}catch(e){}}
+function render(){const {i,c,p}=locate(t),bt=draw(c,t,p,i),titleStart=p<11,titleEnd=p>c.duration-8,show=titleStart||titleEnd,overlay=$('chaptercard');overlay.classList.toggle('show',show);
+if(show){$('titleLabel').textContent=titleEnd?'END OF CHAPTER '+String(c.id).padStart(2,'0'):'CHAPTER '+String(c.id).padStart(2,'0')+' / '+CHAPTERS.length;$('titleText').textContent=titleEnd?(CHAPTERS[i+1]?'NEXT: '+CHAPTERS[i+1].name:'THE END'):c.name;$('titleKanda').textContent=titleEnd?(CHAPTERS[i+1]?.kanda||'THE RAMAYANA'):c.kanda;$('titleDesc').textContent=titleEnd?'THE STORY CONTINUES':'AN ORIGINAL CINEMATIC ADAPTATION'}
+$('frameTitle').textContent=c.kanda+' · '+String(c.id).padStart(2,'0')+' / '+CHAPTERS.length+' · '+c.name;$('nowPlaying').textContent='Chapter '+String(c.id).padStart(2,'0')+' — '+c.name;$('actNow').textContent=c.kanda+' · '+c.actName;
+const sub=$('dialogue');sub.style.opacity=(!cc||show)?0:1;$('speaker').textContent=bt.active.who;$('spoken').textContent=bt.active.text;
+$('elapsed').textContent=stamp(t/speed);$('seek').value=Math.round(t/total*10000);
+if(lastChapter!==i){buttonRefs.forEach((b,j)=>b?.btn.classList.toggle('active',i===j));lastChapter=i;try{localStorage.setItem('ramayana_movie_time',String(t))}catch(e){}}
+if(playing&&!show)speak(bt.active.text,i+'_'+bt.beat,bt.active.who);
+}
+function pause(){playing=false;$('play').textContent='▶ Play';stopVoice();if(audioCtx)audioCtx.suspend()}
+function play(){if(t>=total-.5)t=0;playing=true;armed=true;$('tap').classList.add('hidden');$('play').textContent='❚❚ Pause';last=performance.now();tone()}
+function jump(i){t=starts[clamp(i,0,CHAPTERS.length-1)]+.1;stopVoice();$('tap').classList.add('hidden');render();buttonRefs[i]?.det&&(buttonRefs[i].det.open=true)}
+function frame(now){let delta=clamp((now-last)/1000,0,.11);last=now;if(playing){t+=delta*speed;if(t>=total){t=total;pause()}}if(now-lastPaint>32){render();lastPaint=now}requestAnimationFrame(frame)}
+$('play').onclick=()=>playing?pause():play();$('tap').onclick=()=>playing?pause():play();$('tap').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}};
+$('prev').onclick=()=>{const x=locate(t);jump(x.p>13?x.i:x.i-1)};$('next').onclick=()=>jump(locate(t).i+1);
+$('seek').oninput=e=>{t=Number(e.target.value)/10000*total;stopVoice();if(!armed)$('tap').classList.add('hidden');render()};
+$('cc').onclick=()=>{cc=!cc;$('cc').textContent='CC '+(cc?'On':'Off');$('cc').setAttribute('aria-pressed',String(cc))};
+$('voice').onclick=()=>{voiceEnabled=!voiceEnabled;$('voice').textContent='◉ Narration '+(voiceEnabled?'On':'Off');$('voice').setAttribute('aria-pressed',String(voiceEnabled));stopVoice()};
+$('music').onclick=()=>{musicEnabled=!musicEnabled;$('music').textContent='♫ Music '+(musicEnabled?'On':'Off');$('music').setAttribute('aria-pressed',String(musicEnabled));if(musicEnabled)tone();else if(audioCtx)audioCtx.suspend()};
+$('pace').onclick=()=>{speed=speed===1?3:1;$('pace').textContent=speed===1?'3h Cinema':'1h Story';$('duration').textContent=stamp(total/speed);$('pace').title=speed===1?'The full three-hour cut uses extended atmospheric shots':'The condensed cut plays the same scenes and dialogue with much shorter holds';stopVoice()};
+$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else $('screen').requestFullscreen?.()};
+document.addEventListener('keydown',e=>{if(['INPUT','BUTTON'].includes(document.activeElement?.tagName))return;if(e.code==='Space'){e.preventDefault();playing?pause():play()}else if(e.key==='ArrowRight'){t=clamp(t+20,0,total);stopVoice()}else if(e.key==='ArrowLeft'){t=clamp(t-20,0,total);stopVoice()}else if(e.key.toLowerCase()==='f')$('full').click()});
+try{let tt=Number(new URLSearchParams(location.search).get('t'));if(tt>0&&tt<total)t=tt}catch(e){}
+render();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
